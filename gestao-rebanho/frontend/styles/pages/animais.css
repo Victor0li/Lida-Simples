@@ -1,0 +1,221 @@
+.conteudo-rebanho {
+  padding-top: 28px;
+}
+
+.cabecalho-tela h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 35.1px;
+  letter-spacing: -1px;
+}
+
+.cabecalho-tela p {
+  margin: 7px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 20.4px;
+}
+
+.botao-adicionar {
+  margin-top: 25px;
+  width: 100%;
+}
+
+.filtros-rebanho {
+  margin-top: 25px;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: .8px solid #e5e7eb;
+}
+
+.abas {
+  padding: 4px;
+  display: flex;
+  gap: 5px;
+  background: #edf0ee;
+  border-radius: 10px;
+}
+
+.aba {
+  min-width: 0;
+  min-height: 37px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #7c8780;
+  background: transparent;
+  border: .8px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aba span {
+  min-width: 18px;
+  padding: 0 5px;
+  color: #7c8780;
+  background: #e5ebe7;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 18px;
+}
+
+.aba.ativa {
+  color: #258c4d;
+  background: #fff;
+  border-color: #e0e5e2;
+}
+
+.aba.ativa span {
+  color: #258c4d;
+  background: #edf6ef;
+}
+
+.busca {
+  min-height: 48px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: .8px solid #e0e5e2;
+  border-radius: 10px;
+}
+
+.busca input {
+  min-width: 0;
+  height: 46px;
+  flex: 1;
+  color: #37483d;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+}
+
+.busca input::placeholder { color: #9ca69f; }
+
+.resultado-contagem {
+  margin: 0;
+  padding-top: 17px;
+  color: #919b94;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.grade-rebanho {
+  padding-top: 13px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card-animal,
+.card-lote {
+  min-width: 0;
+  min-height: 171px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+  border: .8px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.card-animal__topo {
+  height: 50px;
+  padding-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-animal__icone {
+  width: 31px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #f3f6f3;
+  border-radius: 8px;
+}
+
+.status {
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4e8c63;
+  background: #eff7f1;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+.status i { width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+.status--inativo { color: #8a625c; background: #faf0ef; }
+
+.card-animal > strong,
+.card-lote > strong {
+  overflow: hidden;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+  letter-spacing: -.3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-animal > p,
+.card-lote > p {
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 11px;
+  line-height: 19.8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-animal > p span { color: #bdc5bf; }
+
+.card-animal footer {
+  height: 29px;
+  margin-top: 13px;
+  padding-top: 11px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-top: .8px solid #f0f2f0;
+}
+
+.card-animal footer span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  color: #95a097;
+  font-size: 9px;
+  line-height: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-lote { min-height: 132px; gap: 10px; }
+.card-lote__topo { display: flex; align-items: center; justify-content: space-between; color: #71957f; }
+.card-lote footer { margin-top: 2px; padding-top: 13px; color: #7e9384; border-top: .8px solid #edf0ee; font-size: 10px; }
+.estado-rebanho { margin-top: 13px; padding: 42px 24px; text-align: center; background: #fff; border: .8px solid #e5e7eb; border-radius: 12px; }
+.estado-rebanho strong { color: #1f2937; font-size: 16px; }
+.estado-rebanho p { margin: 8px 0 20px; color: #6b7280; font-size: 12px; line-height: 19px; }
+.estado-rebanho .botao-primario { width: 100%; }
+
+@media (max-width: 340px) {
+  .grade-rebanho { grid-template-columns: 1fr; }
+}

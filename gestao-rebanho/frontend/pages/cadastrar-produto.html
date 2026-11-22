@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar produto sanitário — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
+  <script type="module" src="/js/cadastrar-produto.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro">
+      <section class="titulo-cadastro">
+        <a class="voltar" href="/pages/medicamento.html"><img src="/assets/icons/voltar.svg" alt="" width="17" height="17">Voltar</a>
+        <h1>Cadastrar produto sanitário</h1>
+        <p>Informe o produto e seu período de carência.</p>
+      </section>
+      <form class="painel-formulario" id="formulario-produto" novalidate>
+        <div class="campo">
+          <label for="nome">Nome do produto <span>*</span></label>
+          <input id="nome" name="nome" maxlength="150" placeholder="Nome do medicamento" required>
+        </div>
+        <div class="campo">
+          <label for="carencia">Dias de carência <span>*</span></label>
+          <input id="carencia" name="carenciaDias" type="number" min="0" step="1" placeholder="Ex.: 28" required>
+          <p class="texto-ajuda">Informe 0 quando não houver carência.</p>
+        </div>
+        <button class="botao-primario" id="botao-salvar" type="submit">Salvar produto</button>
+        <p class="mensagem-pagina mensagem-formulario" id="mensagem" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a href="/pages/animais.html"><img src="/assets/icons/rebanho.svg" alt="" width="21" height="21"><span>Rebanho</span></a>
+      <a class="ativo" href="/pages/manejos.html" aria-current="page"><span class="icone-ativo"><img src="/assets/icons/manejos-ativo.svg" alt="" width="21" height="21"></span><span>Manejos</span></a>
+      <a href="/pages/carencia.html"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

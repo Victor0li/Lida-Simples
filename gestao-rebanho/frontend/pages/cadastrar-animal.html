@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="titulo-documento">Cadastrar animal — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <script type="module" src="/js/cadastrar-animal.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/" aria-label="Lida, ir para o início"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro">
+      <section class="titulo-cadastro">
+        <a class="voltar" id="voltar-animal" href="/pages/animais.html"><img src="/assets/icons/voltar.svg" alt="" width="17" height="17">Voltar</a>
+        <h1 id="titulo-formulario">Cadastrar animal</h1>
+        <p>As informações essenciais do seu rebanho.</p>
+      </section>
+      <form class="painel-formulario" id="formulario-animal" novalidate>
+        <div class="campo"><label for="identificacao">Identificação do animal <span>*</span></label><input id="identificacao" name="identificacao" maxlength="100" placeholder="Ex.: Bovino 009" required></div>
+        <div class="campo"><label for="propriedade">Propriedade <span>*</span></label><select id="propriedade" name="propriedadeId" required disabled><option value="">Carregando propriedades...</option></select></div>
+        <div class="campo"><label for="sexo">Sexo <span>*</span></label><select id="sexo" name="sexo" required><option value="">Selecione o sexo</option><option value="MACHO">Macho</option><option value="FEMEA">Fêmea</option></select></div>
+        <div class="campo">
+          <label for="raca">Raça</label>
+          <select id="raca" name="raca">
+            <option value="">Selecione a raça</option>
+            <option value="Anglo-Nubiana">Anglo-Nubiana</option>
+            <option value="Bergamácia Brasileira">Bergamácia Brasileira</option>
+            <option value="Boer">Boer</option>
+            <option value="Canindé">Canindé</option>
+            <option value="Cariri">Cariri</option>
+            <option value="Curraleiro Pé-Duro">Curraleiro Pé-Duro</option>
+            <option value="Dorper">Dorper</option>
+            <option value="Gir">Gir</option>
+            <option value="Girolando">Girolando</option>
+            <option value="Guzerá">Guzerá</option>
+            <option value="Morada Nova">Morada Nova</option>
+            <option value="Moxotó">Moxotó</option>
+            <option value="Nelore">Nelore</option>
+            <option value="Repartida">Repartida</option>
+            <option value="Saanen">Saanen</option>
+            <option value="Santa Inês">Santa Inês</option>
+            <option value="Sindi">Sindi</option>
+            <option value="Somalis Brasileira">Somalis Brasileira</option>
+            <option value="Tabapuã">Tabapuã</option>
+            <option value="Toggenburg">Toggenburg</option>
+            <option value="__OUTRO__">Outro</option>
+          </select>
+          <input id="raca-outra" name="racaOutra" maxlength="100" placeholder="Digite a raça" hidden>
+        </div>
+        <div class="campo" id="campo-status" hidden><label for="status">Status</label><select id="status" name="status"><option value="ATIVO">Ativo</option><option value="VENDIDO">Vendido</option><option value="MORTO">Morto</option></select></div>
+        <button class="botao-primario" id="botao-salvar" type="submit">Salvar animal</button>
+        <p class="mensagem-pagina mensagem-formulario" id="mensagem-animal" role="status" aria-live="polite"></p>
+        <p class="nota-formulario">Campos com <span>*</span> são obrigatórios.</p>
+      </form>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a class="ativo" href="/pages/animais.html" aria-current="page"><span class="icone-ativo"><img src="/assets/icons/rebanho-ativo.svg" alt="" width="21" height="21"></span><span>Rebanho</span></a>
+      <a href="/pages/manejos.html"><img src="/assets/icons/manejos.svg" alt="" width="21" height="21"><span>Manejos</span></a>
+      <a href="/pages/carencia.html"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

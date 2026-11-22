@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar vacinação — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
+  <script type="module" src="/js/vacinacao.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro">
+      <section class="titulo-cadastro">
+        <a class="voltar" href="/pages/manejos.html"><img src="/assets/icons/voltar.svg" alt="" width="17" height="17">Voltar</a>
+        <h1>Registrar vacinação</h1>
+        <p>Informe os dados da aplicação.</p>
+      </section>
+      <form class="painel-formulario" id="formulario-vacinacao" novalidate>
+        <div class="campo">
+          <label for="animal">Animal <span>*</span></label>
+          <select id="animal" name="animalId" required disabled><option value="">Carregando animais...</option></select>
+        </div>
+        <div class="campo">
+          <label for="vacina">Vacina aplicada <span>*</span></label>
+          <input id="vacina" name="descricao" maxlength="200" placeholder="Ex.: Vacina contra febre aftosa" required>
+        </div>
+        <div class="campo">
+          <label for="data">Data da aplicação <span>*</span></label>
+          <input id="data" name="data" type="date" required>
+        </div>
+        <button class="botao-primario" id="botao-salvar" type="submit">Registrar vacinação</button>
+        <p class="mensagem-pagina mensagem-formulario" id="mensagem" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a href="/pages/animais.html"><img src="/assets/icons/rebanho.svg" alt="" width="21" height="21"><span>Rebanho</span></a>
+      <a class="ativo" href="/pages/manejos.html" aria-current="page"><span class="icone-ativo"><img src="/assets/icons/manejos-ativo.svg" alt="" width="21" height="21"></span><span>Manejos</span></a>
+      <a href="/pages/carencia.html"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

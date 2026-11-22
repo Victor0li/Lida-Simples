@@ -1,0 +1,29 @@
+{
+  "name": "gestao-rebanho",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/main/index.ts",
+  "scripts": {
+    "typecheck": "tsc",
+    "start": "tsx src/main/index.ts",
+    "dev": "tsx watch src/main/index.ts",
+    "db:test": "tsx src/infrastructure/database/postgres/check-connection.ts",
+    "test": "node --import tsx --test \"test/*.test.ts\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Protótipo acadêmico para gestão simplificada de rebanhos.",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

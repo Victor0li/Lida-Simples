@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+
+# Segredos: NUNCA enviar para o GitHub
+.env
+.env.*
+# O .env.example é o único que deve ir para o GitHub
+!.env.example
+
+# Build
+dist/
+
+# Arquivos gerados pelo sistema/editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Listagem de pastas gerada pelo comando "tree" (tem caminho do seu PC)
+directory-tree.txt

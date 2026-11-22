@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prazos — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
+  <script type="module" src="/js/carencia.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro" style="padding-top: 24px;">
+      <section class="titulo-cadastro" style="padding-top: 0;">
+        <h1>Prazos</h1>
+        <p>Acompanhe as carências e os cuidados com data marcada.</p>
+      </section>
+
+      <div class="caixa-aviso caixa-aviso--verde" style="margin-top: 18px;">
+        <strong>Um cuidado de cada vez.</strong>
+        <span>As carências são calculadas a partir da aplicação e dos dias informados no produto.</span>
+      </div>
+
+      <div class="abas-prazos" role="tablist" aria-label="Filtrar prazos">
+        <button class="aba-prazo ativa" data-filtro="TODOS" type="button">Todos <span id="qtd-todos">0</span></button>
+        <button class="aba-prazo" data-filtro="EM_ANDAMENTO" type="button">Em andamento</button>
+        <button class="aba-prazo" data-filtro="LIBERADOS" type="button">Liberados</button>
+      </div>
+
+      <div class="lista-prazos" id="lista-prazos"></div>
+      <p class="texto-ajuda" style="margin-top: 14px;">Ordenados por data. Carências encerradas aparecem como liberadas.</p>
+      <p class="mensagem-pagina" id="mensagem" role="status"></p>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a href="/pages/animais.html"><img src="/assets/icons/rebanho.svg" alt="" width="21" height="21"><span>Rebanho</span></a>
+      <a href="/pages/manejos.html"><img src="/assets/icons/manejos.svg" alt="" width="21" height="21"><span>Manejos</span></a>
+      <a class="ativo" href="/pages/carencia.html" aria-current="page"><span class="icone-ativo"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"></span><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

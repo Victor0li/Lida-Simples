@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar morte — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
+  <script type="module" src="/js/morte.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro">
+      <section class="titulo-cadastro">
+        <a class="voltar" href="/pages/manejos.html"><img src="/assets/icons/voltar.svg" alt="" width="17" height="17">Voltar</a>
+        <h1>Registrar morte</h1>
+        <p>Informe os dados da ocorrência.</p>
+      </section>
+      <form class="painel-formulario" id="formulario-morte" novalidate>
+        <div class="campo">
+          <label for="animal">Animal <span>*</span></label>
+          <select id="animal" name="animalId" required disabled><option value="">Carregando animais...</option></select>
+        </div>
+        <div class="campo">
+          <label for="data">Data da morte <span>*</span></label>
+          <input id="data" name="data" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="descricao">Observação (opcional)</label>
+          <textarea id="descricao" name="descricao" placeholder="Descreva a ocorrência, se necessário..."></textarea>
+        </div>
+        <div class="caixa-aviso">
+          <span>ⓘ</span>
+          <span>Ao registrar a morte, o animal terá seu status alterado para MORTO e a ocorrência aparecerá em seu histórico.</span>
+        </div>
+        <button class="botao-perigo" id="botao-salvar" type="submit">Registrar morte</button>
+        <p class="mensagem-pagina mensagem-formulario" id="mensagem" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a href="/pages/animais.html"><img src="/assets/icons/rebanho.svg" alt="" width="21" height="21"><span>Rebanho</span></a>
+      <a class="ativo" href="/pages/manejos.html" aria-current="page"><span class="icone-ativo"><img src="/assets/icons/manejos-ativo.svg" alt="" width="21" height="21"></span><span>Manejos</span></a>
+      <a href="/pages/carencia.html"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

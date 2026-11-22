@@ -1,0 +1,318 @@
+.link-acao {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #258c4d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.texto-ajuda {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.campo textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  color: #37483d;
+  background-color: #fff;
+  border: .8px solid #dfe4e1;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.campo textarea::placeholder { color: #a0a8a2; }
+.campo textarea:focus { border-color: #258c4d; box-shadow: 0 0 0 3px rgba(37, 140, 77, .12); }
+
+.caixa-aviso {
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f3f6f4;
+  border: .8px solid #e2e8e4;
+  border-radius: 10px;
+  color: #5b6961;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.caixa-aviso--verde {
+  background: #f0f7f2;
+  border-color: #d7eadd;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.caixa-aviso--verde strong {
+  color: #25342b;
+  font-size: 12.5px;
+}
+
+.botao-perigo {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #c94040;
+  border: .8px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-perigo:hover { background: #b13535; }
+.botao-perigo:disabled { opacity: .65; cursor: wait; }
+
+.secao-cabecalho {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.secao-cabecalho h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #25342b;
+}
+
+.lista-estoque {
+  margin-top: 12px;
+  background: #fff;
+  border: .8px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.item-estoque {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: .8px solid #f0f2f1;
+}
+
+.item-estoque:last-child { border-bottom: 0; }
+
+.item-estoque__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-estoque__icone {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fbf4e6;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.item-estoque strong {
+  display: block;
+  font-size: 13px;
+  color: #25342b;
+}
+
+.item-estoque small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.botao-editar-icone {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+}
+
+.botao-editar-icone:hover { background: #f3f4f6; color: #25342b; }
+
+.abas-prazos {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aba-prazo {
+  min-height: 34px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: .8px solid #dfe4e1;
+  border-radius: 8px;
+  color: #6b7280;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.aba-prazo.ativa {
+  background: #f0f7f2;
+  border-color: #258c4d;
+  color: #258c4d;
+  font-weight: 600;
+}
+
+.lista-prazos {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-prazo {
+  padding: 16px;
+  background: #fff;
+  border: .8px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-prazo__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-prazo__titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-prazo__icone {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fbf4e6;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.card-prazo__titulo strong {
+  display: block;
+  font-size: 14px;
+  color: #25342b;
+}
+
+.card-prazo__titulo small {
+  display: block;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.badge-prazo {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-prazo--liberado { background: #eaf6ee; color: #258c4d; }
+.badge-prazo--andamento { background: #fbf4e6; color: #b7791f; }
+.badge-prazo--vencido { background: #fdecec; color: #b33131; }
+
+.card-prazo__detalhe {
+  margin: 0;
+  font-size: 12.5px;
+  color: #46534b;
+}
+
+.card-prazo__data {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.grade-manejos {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card-manejo {
+  padding: 18px 16px;
+  background: #fff;
+  border: .8px solid #e5e7eb;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.card-manejo:hover {
+  border-color: #cbd5d0;
+  box-shadow: 0 4px 12px rgba(37, 52, 43, .04);
+}
+
+.card-manejo__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-manejo__icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f0f7f2;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.card-manejo__icone--perigo {
+  background: #fdecec;
+  color: #c94040;
+}
+
+.card-manejo strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #25342b;
+}
+
+.card-manejo small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #6b7280;
+}
+
+.sucesso { color: #258c4d !important; }

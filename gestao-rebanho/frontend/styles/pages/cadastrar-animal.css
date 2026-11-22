@@ -1,0 +1,97 @@
+.conteudo-cadastro {
+  padding-top: 28px;
+}
+
+.titulo-cadastro {
+  position: relative;
+  padding-top: 38px;
+}
+
+.voltar {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7a857d;
+  font-size: 11px;
+  line-height: 16.5px;
+}
+
+.titulo-cadastro h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 32.5px;
+  letter-spacing: -.75px;
+}
+
+.titulo-cadastro p {
+  margin: 7px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 20.4px;
+}
+
+.painel-formulario {
+  margin-top: 25px;
+  padding: 21px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #fff;
+  border: .8px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label {
+  color: #46534b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 19.2px;
+}
+
+.campo label span,
+.nota-formulario span { color: #258c4d; }
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 50px;
+  padding: 12px;
+  color: #37483d;
+  background-color: #fff;
+  border: .8px solid #dfe4e1;
+  border-radius: 10px;
+  outline: none;
+  font-size: 12px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.campo select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url('/assets/icons/seletor.svg');
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.campo input::placeholder,
+.campo select:invalid { color: #a0a8a2; }
+.campo input:focus,
+.campo select:focus { border-color: #258c4d; box-shadow: 0 0 0 3px rgba(37, 140, 77, .12); }
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"] { border-color: #c43d3d; }
+.campo select:disabled { color: #9ba39e; background-color: #f7f8f7; }
+
+.painel-formulario .botao-primario { width: 100%; }
+.mensagem-formulario { margin: -10px 0 -12px; }
+.nota-formulario { margin: -8px 0 0; color: #9ba39e; font-size: 10px; line-height: 18px; text-align: center; }
