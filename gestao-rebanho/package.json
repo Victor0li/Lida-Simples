@@ -5,6 +5,8 @@
   "main": "src/main/index.ts",
   "scripts": {
     "typecheck": "tsc",
+    "build:web": "node scripts/build-web.mjs",
+    "android:sync": "npm run build:web && cap sync android",
     "start": "tsx src/main/index.ts",
     "dev": "tsx watch src/main/index.ts",
     "db:test": "tsx src/infrastructure/database/postgres/check-connection.ts",
@@ -15,11 +17,14 @@
   "license": "ISC",
   "description": "Protótipo acadêmico para gestão simplificada de rebanhos.",
   "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
     "dotenv": "^18.0.10",
     "express": "^5.1.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",

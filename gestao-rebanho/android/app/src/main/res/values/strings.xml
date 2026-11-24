@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lida Simples</string>
+    <string name="title_activity_main">Lida Simples</string>
+    <string name="package_name">com.lida.simples</string>
+    <string name="custom_url_scheme">com.lida.simples</string>
+</resources>

@@ -17,3 +17,8 @@ Thumbs.db
 
 # Listagem de pastas gerada pelo comando "tree" (tem caminho do seu PC)
 directory-tree.txt
+# Build do app Android (Capacitor)
+dist-web/
+android/local.properties
+*.apk
+
