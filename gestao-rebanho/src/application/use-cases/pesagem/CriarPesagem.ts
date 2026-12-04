@@ -1,24 +1,8 @@
 import { ErroDeValidacao, Pesagem, type PesagemProps } from '../../../domain/entities/Pesagem.js'
-import {
-  validatePesagemRepositoryContract,
-  type AnimalAtivoResumo,
-  type PesagemRepository,
-} from '../../../domain/repositories/PesagemRepositoryContract.js'
-
-type CriarPesagemRepository = Pick<
-  PesagemRepository,
-  'criar' | 'buscarAnimalAtivoPorId' | 'listarAnimaisAtivos'
->
+import type { PesagemRepository } from '../../../domain/repositories/PesagemRepositoryContract.js'
 
 export class CriarPesagem {
-  private readonly pesagemRepository: CriarPesagemRepository
-
-  constructor(pesagemRepository: Partial<PesagemRepository>) {
-    this.pesagemRepository = validatePesagemRepositoryContract(
-      pesagemRepository,
-      ['criar', 'buscarAnimalAtivoPorId', 'listarAnimaisAtivos'],
-    )
-  }
+  constructor(private readonly pesagemRepository: PesagemRepository) {}
 
   async executar(dados: PesagemProps): Promise<Pesagem> {
     const pesagem = new Pesagem(dados)
@@ -29,9 +13,5 @@ export class CriarPesagem {
     }
 
     return this.pesagemRepository.criar(pesagem)
-  }
-
-  async listarAnimaisAtivos(): Promise<AnimalAtivoResumo[]> {
-    return this.pesagemRepository.listarAnimaisAtivos()
   }
 }

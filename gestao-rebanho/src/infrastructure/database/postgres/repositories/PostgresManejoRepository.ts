@@ -28,11 +28,7 @@ function paraManejo(linha: ManejoRow): Manejo {
 }
 
 export class PostgresManejoRepository implements ManejoRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async criar(manejo: Manejo): Promise<Manejo> {
     const result = await this.pool.query<ManejoRow>(

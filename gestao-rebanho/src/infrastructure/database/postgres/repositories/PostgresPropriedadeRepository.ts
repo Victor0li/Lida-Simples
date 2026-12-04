@@ -10,11 +10,7 @@ interface PropriedadeRow {
 }
 
 export class PostgresPropriedadeRepository implements PropriedadeRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async listar(): Promise<PropriedadeResumo[]> {
     const result = await this.pool.query<PropriedadeRow>(

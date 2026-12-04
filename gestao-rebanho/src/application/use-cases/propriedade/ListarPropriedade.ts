@@ -1,15 +1,10 @@
-import {
-  validatePropriedadeRepositoryContract,
-  type PropriedadeRepository,
-  type PropriedadeResumo,
+import type {
+  PropriedadeRepository,
+  PropriedadeResumo,
 } from '../../../domain/repositories/PropriedadeRepositoryContract.js'
 
 export class ListarPropriedade {
-  private readonly propriedadeRepository: Pick<PropriedadeRepository, 'listar'>
-
-  constructor(propriedadeRepository: Partial<PropriedadeRepository>) {
-    this.propriedadeRepository = validatePropriedadeRepositoryContract(propriedadeRepository, ['listar'])
-  }
+  constructor(private readonly propriedadeRepository: PropriedadeRepository) {}
 
   async executar(): Promise<PropriedadeResumo[]> {
     return this.propriedadeRepository.listar()

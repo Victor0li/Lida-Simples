@@ -1,5 +1,5 @@
 import { Pesagem } from '../../../../domain/entities/Pesagem.js'
-import type { AnimalAtivoResumo, PesagemRepository } from '../../../../domain/repositories/PesagemRepositoryContract.js'
+import type { PesagemRepository } from '../../../../domain/repositories/PesagemRepositoryContract.js'
 import type { QueryExecutor } from '../connection.js'
 
 interface PesagemRow {
@@ -7,11 +7,6 @@ interface PesagemRow {
   animal_id: number | string
   data: string | Date
   peso_kg: number | string
-}
-
-interface AnimalAtivoRow {
-  id: number | string
-  identificacao: string
 }
 
 function paraDataIso(data: string | Date): string {
@@ -29,11 +24,7 @@ function paraPesagem(linha: PesagemRow): Pesagem {
 }
 
 export class PostgresPesagemRepository implements PesagemRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async criar(pesagem: Pesagem): Promise<Pesagem> {
     const result = await this.pool.query<PesagemRow>(
@@ -58,30 +49,16 @@ export class PostgresPesagemRepository implements PesagemRepository {
     return result.rows.map(paraPesagem)
   }
 
-  async buscarAnimalAtivoPorId(animalId: number): Promise<AnimalAtivoResumo | null> {
-    const result = await this.pool.query<AnimalAtivoRow>(
-      `SELECT id, identificacao
+  async buscarAnimalAtivoPorId(animalId: number): Promise<{ id: number } | null> {
+    const result = await this.pool.query<{ id: number | string }>(
+      `SELECT id
        FROM animal
        WHERE id = $1 AND status = 'ATIVO'
        LIMIT 1`,
       [animalId],
     )
 
-    const animal = result.rows[0]
-    return animal ? { id: Number(animal.id), identificacao: animal.identificacao } : null
-  }
-
-  async listarAnimaisAtivos(): Promise<AnimalAtivoResumo[]> {
-    const result = await this.pool.query<AnimalAtivoRow>(
-      `SELECT id, identificacao
-       FROM animal
-       WHERE status = 'ATIVO'
-       ORDER BY identificacao ASC`,
-    )
-
-    return result.rows.map((animal) => ({
-      id: Number(animal.id),
-      identificacao: animal.identificacao,
-    }))
+    const row = result.rows[0]
+    return row ? { id: Number(row.id) } : null
   }
 }

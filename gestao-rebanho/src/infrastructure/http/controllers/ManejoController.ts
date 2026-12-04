@@ -3,11 +3,7 @@ import type { RegistrarManejo } from '../../../application/use-cases/manejo/Regi
 import { respondError } from '../respondError.js'
 
 export class ManejoController {
-  private readonly registrarManejo: RegistrarManejo
-
-  constructor(registrarManejo: RegistrarManejo) {
-    this.registrarManejo = registrarManejo
-  }
+  constructor(private readonly registrarManejo: RegistrarManejo) {}
 
   async registrar(requisicao: Request, resposta: Response): Promise<void> {
     try {

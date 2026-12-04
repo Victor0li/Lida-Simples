@@ -22,11 +22,7 @@ function paraAlimento(linha: AlimentoRow): Alimento {
 }
 
 export class PostgresAlimentoRepository implements AlimentoRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async listar(): Promise<Alimento[]> {
     const result = await this.pool.query<AlimentoRow>(

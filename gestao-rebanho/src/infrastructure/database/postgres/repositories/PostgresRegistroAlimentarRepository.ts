@@ -25,11 +25,7 @@ function paraDataIso(data: string | Date): string {
 }
 
 export class PostgresRegistroAlimentarRepository implements RegistroAlimentarRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async registrarConsumo(registro: RegistroAlimentar): Promise<RegistroAlimentar> {
     await this.pool.query(

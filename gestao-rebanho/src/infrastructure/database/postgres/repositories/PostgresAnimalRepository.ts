@@ -45,11 +45,7 @@ function paraAnimal(linha: AnimalRow): AnimalDetalhado {
 }
 
 export class PostgresAnimalRepository implements AnimalRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async criar(animal: Animal): Promise<AnimalDetalhado> {
     try {

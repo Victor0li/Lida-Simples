@@ -4,13 +4,10 @@ import type { ListarProdutoSanitario } from '../../../application/use-cases/prod
 import { respondError } from '../respondError.js'
 
 export class ProdutoSanitarioController {
-  private readonly listarProdutos: ListarProdutoSanitario
-  private readonly criarProduto: CriarProdutoSanitario
-
-  constructor(listarProdutos: ListarProdutoSanitario, criarProduto: CriarProdutoSanitario) {
-    this.listarProdutos = listarProdutos
-    this.criarProduto = criarProduto
-  }
+  constructor(
+    private readonly listarProdutos: ListarProdutoSanitario,
+    private readonly criarProduto: CriarProdutoSanitario,
+  ) {}
 
   async listar(_requisicao: Request, resposta: Response): Promise<void> {
     try {

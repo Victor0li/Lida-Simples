@@ -4,34 +4,19 @@ import { existsSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { AnimalController } from '../infrastructure/http/controllers/AnimalController.js'
-import type { PesagemController } from '../infrastructure/http/controllers/PesagemController.js'
-import type { PropriedadeController } from '../infrastructure/http/controllers/PropriedadeController.js'
-import type { ManejoController } from '../infrastructure/http/controllers/ManejoController.js'
-import type { ProdutoSanitarioController } from '../infrastructure/http/controllers/ProdutoSanitarioController.js'
-import type { CarenciaController } from '../infrastructure/http/controllers/CarenciaController.js'
-import type { AlimentacaoController } from '../infrastructure/http/controllers/AlimentacaoController.js'
+import { createContainer, type ApplicationContainer } from './container.js'
 import { createAnimalRoutes } from '../infrastructure/http/routes/animalRoutes.js'
 import { createPropriedadeRoutes } from '../infrastructure/http/routes/propriedadeRoutes.js'
 import { createPesagemRoutes } from '../infrastructure/http/routes/pesagemRoutes.js'
 import { createManejoRoutes } from '../infrastructure/http/routes/manejoRoutes.js'
 import { createProdutoSanitarioRoutes } from '../infrastructure/http/routes/produtoSanitarioRoutes.js'
 import { createCarenciaRoutes } from '../infrastructure/http/routes/carenciaRoutes.js'
-import { createAlimentacaoRoutes } from '../infrastructure/http/routes/alimentacaoRoutes.js'
+import { createAlimentoRoutes } from '../infrastructure/http/routes/alimentoRoutes.js'
+import { createRegistroAlimentarRoutes } from '../infrastructure/http/routes/registroAlimentarRoutes.js'
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url))
 const projectRoot = path.resolve(currentDirectory, '../..')
 const frontendTsDir = path.join(projectRoot, 'frontend', 'ts')
-
-export interface ApplicationControllers {
-  pesagemController?: PesagemController
-  animalController?: AnimalController
-  propriedadeController?: PropriedadeController
-  manejoController?: ManejoController
-  produtoSanitarioController?: ProdutoSanitarioController
-  carenciaController?: CarenciaController
-  alimentacaoController?: AlimentacaoController
-}
 
 export function createApplication({
   pesagemController,
@@ -40,8 +25,9 @@ export function createApplication({
   manejoController,
   produtoSanitarioController,
   carenciaController,
-  alimentacaoController,
-}: ApplicationControllers): Express {
+  alimentoController,
+  registroAlimentarController,
+}: ApplicationContainer): Express {
   const app = express()
 
   app.use(express.json())
@@ -69,20 +55,19 @@ export function createApplication({
   })
 
   app.use(express.static(path.join(projectRoot, 'frontend')))
-  if (animalController) app.use('/api', createAnimalRoutes(animalController))
-  if (propriedadeController) app.use('/api', createPropriedadeRoutes(propriedadeController))
-  if (pesagemController) app.use('/api', createPesagemRoutes(pesagemController))
-  if (manejoController) app.use('/api', createManejoRoutes(manejoController))
-  if (produtoSanitarioController) app.use('/api', createProdutoSanitarioRoutes(produtoSanitarioController))
-  if (carenciaController) app.use('/api', createCarenciaRoutes(carenciaController))
-  if (alimentacaoController) app.use('/api', createAlimentacaoRoutes(alimentacaoController))
+  app.use('/api', createAnimalRoutes(animalController))
+  app.use('/api', createPropriedadeRoutes(propriedadeController))
+  app.use('/api', createPesagemRoutes(pesagemController))
+  app.use('/api', createManejoRoutes(manejoController))
+  app.use('/api', createProdutoSanitarioRoutes(produtoSanitarioController))
+  app.use('/api', createCarenciaRoutes(carenciaController))
+  app.use('/api', createAlimentoRoutes(alimentoController))
+  app.use('/api', createRegistroAlimentarRoutes(registroAlimentarController))
 
   return app
 }
 
 async function start(): Promise<void> {
-  const { createContainer } = await import('./container.js')
-
   const app = createApplication(createContainer())
   const port = Number(process.env.PORT) || 3000
 
@@ -91,10 +76,8 @@ async function start(): Promise<void> {
   })
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  start().catch((error: unknown) => {
-    const message = error instanceof Error ? error.message : String(error)
-    console.error(`Não foi possível iniciar o servidor: ${message}`)
-    process.exitCode = 1
-  })
-}
+start().catch((error: unknown) => {
+  const message = error instanceof Error ? error.message : String(error)
+  console.error(`Não foi possível iniciar o servidor: ${message}`)
+  process.exitCode = 1
+})

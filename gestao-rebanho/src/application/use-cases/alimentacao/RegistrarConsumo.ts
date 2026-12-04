@@ -3,24 +3,10 @@ import {
   RegistroAlimentar,
   type RegistroAlimentarProps,
 } from '../../../domain/entities/RegistroAlimentar.js'
-import {
-  validateRegistroAlimentarRepositoryContract,
-  type RegistroAlimentarRepository,
-} from '../../../domain/repositories/RegistroAlimentarRepositoryContract.js'
+import type { RegistroAlimentarRepository } from '../../../domain/repositories/RegistroAlimentarRepositoryContract.js'
 
 export class RegistrarConsumo {
-  private readonly repository: Pick<
-    RegistroAlimentarRepository,
-    'registrarConsumo' | 'buscarAnimalAtivoPorId' | 'buscarAlimentoPorId'
-  >
-
-  constructor(repository: Partial<RegistroAlimentarRepository>) {
-    this.repository = validateRegistroAlimentarRepositoryContract(repository, [
-      'registrarConsumo',
-      'buscarAnimalAtivoPorId',
-      'buscarAlimentoPorId',
-    ])
-  }
+  constructor(private readonly repository: RegistroAlimentarRepository) {}
 
   async executar(dados: RegistroAlimentarProps): Promise<RegistroAlimentar> {
     const registro = new RegistroAlimentar(dados)

@@ -21,7 +21,8 @@ import { PesagemController } from '../infrastructure/http/controllers/PesagemCon
 import { ManejoController } from '../infrastructure/http/controllers/ManejoController.js'
 import { ProdutoSanitarioController } from '../infrastructure/http/controllers/ProdutoSanitarioController.js'
 import { CarenciaController } from '../infrastructure/http/controllers/CarenciaController.js'
-import { AlimentacaoController } from '../infrastructure/http/controllers/AlimentacaoController.js'
+import { AlimentoController } from '../infrastructure/http/controllers/AlimentoController.js'
+import { RegistroAlimentarController } from '../infrastructure/http/controllers/RegistroAlimentarController.js'
 import { pool } from '../infrastructure/database/postgres/connection.js'
 import { PostgresAnimalRepository } from '../infrastructure/database/postgres/repositories/PostgresAnimalRepository.js'
 import { PostgresPropriedadeRepository } from '../infrastructure/database/postgres/repositories/PostgresPropriedadeRepository.js'
@@ -39,7 +40,8 @@ export interface ApplicationContainer {
   manejoController: ManejoController
   produtoSanitarioController: ProdutoSanitarioController
   carenciaController: CarenciaController
-  alimentacaoController: AlimentacaoController
+  alimentoController: AlimentoController
+  registroAlimentarController: RegistroAlimentarController
 }
 
 export function createContainer(): ApplicationContainer {
@@ -74,12 +76,14 @@ export function createContainer(): ApplicationContainer {
   const carenciaController = new CarenciaController(new ListarControleCarencia(carenciaRepository))
 
   const alimentoRepository = new PostgresAlimentoRepository(pool)
-  const registroAlimentarRepository = new PostgresRegistroAlimentarRepository(pool)
-  const alimentacaoController = new AlimentacaoController(
+  const alimentoController = new AlimentoController(
     new ListarAlimento(alimentoRepository),
     new BuscarAlimento(alimentoRepository),
     new CriarAlimento(alimentoRepository),
     new AtualizarAlimento(alimentoRepository),
+  )
+  const registroAlimentarRepository = new PostgresRegistroAlimentarRepository(pool)
+  const registroAlimentarController = new RegistroAlimentarController(
     new RegistrarConsumo(registroAlimentarRepository),
   )
 
@@ -90,6 +94,7 @@ export function createContainer(): ApplicationContainer {
     manejoController,
     produtoSanitarioController,
     carenciaController,
-    alimentacaoController,
+    alimentoController,
+    registroAlimentarController,
   }
 }

@@ -3,11 +3,7 @@ import type { ListarPropriedade } from '../../../application/use-cases/proprieda
 import { respondError } from '../respondError.js'
 
 export class PropriedadeController {
-  private readonly listarPropriedade: ListarPropriedade
-
-  constructor(listarPropriedade: ListarPropriedade) {
-    this.listarPropriedade = listarPropriedade
-  }
+  constructor(private readonly listarPropriedade: ListarPropriedade) {}
 
   async listar(_requisicao: Request, resposta: Response): Promise<void> {
     try {

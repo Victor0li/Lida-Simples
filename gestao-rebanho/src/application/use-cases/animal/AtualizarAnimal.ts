@@ -5,27 +5,10 @@ import {
   type AnimalDetalhado,
   type AnimalProps,
 } from '../../../domain/entities/Animal.js'
-import {
-  validateAnimalRepositoryContract,
-  type AnimalRepository,
-} from '../../../domain/repositories/AnimalRepositoryContract.js'
-
-type AtualizarAnimalRepository = Pick<
-  AnimalRepository,
-  'buscarPorId' | 'atualizar' | 'buscarPropriedadePorId' | 'buscarPorIdentificacaoNaPropriedade'
->
+import type { AnimalRepository } from '../../../domain/repositories/AnimalRepositoryContract.js'
 
 export class AtualizarAnimal {
-  private readonly repository: AtualizarAnimalRepository
-
-  constructor(repository: Partial<AnimalRepository>) {
-    this.repository = validateAnimalRepositoryContract(repository, [
-      'buscarPorId',
-      'atualizar',
-      'buscarPropriedadePorId',
-      'buscarPorIdentificacaoNaPropriedade',
-    ])
-  }
+  constructor(private readonly repository: AnimalRepository) {}
 
   async executar(valorId: number | string, dados: Omit<AnimalProps, 'id'>): Promise<AnimalDetalhado | null> {
     const atual = await this.repository.buscarPorId(Number(valorId))
