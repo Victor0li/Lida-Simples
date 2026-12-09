@@ -3,6 +3,7 @@ import type { Response } from 'express'
 const ERROS_DE_VALIDACAO = new Set([
   'ErroDeValidacao',
   'ErroDeValidacaoAnimal',
+  'ErroDeValidacaoPropriedade',
   'ErroDeValidacaoManejo',
   'ErroDeValidacaoProdutoSanitario',
   'ErroDeValidacaoAlimento',

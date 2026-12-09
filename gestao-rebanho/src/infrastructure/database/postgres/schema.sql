@@ -18,7 +18,7 @@ CREATE TABLE usuario (
 
 CREATE TABLE propriedade (
     id SERIAL PRIMARY KEY,
-    usuario_id INTEGER NOT NULL,
+    usuario_id INTEGER,
     nome VARCHAR(150) NOT NULL,
     municipio VARCHAR(100),
     estado VARCHAR(2),

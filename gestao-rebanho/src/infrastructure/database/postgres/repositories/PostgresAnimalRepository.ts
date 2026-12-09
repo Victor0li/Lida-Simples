@@ -4,6 +4,7 @@ import {
   type AnimalDetalhado,
   type HistoricoAnimalItem,
 } from '../../../../domain/entities/Animal.js'
+import { Propriedade } from '../../../../domain/entities/Propriedade.js'
 import type { AnimalRepository } from '../../../../domain/repositories/AnimalRepositoryContract.js'
 import type { PropriedadeResumo } from '../../../../domain/repositories/PropriedadeRepositoryContract.js'
 import type { QueryExecutor } from '../connection.js'
@@ -151,10 +152,12 @@ export class PostgresAnimalRepository implements AnimalRepository {
   }
 
   async buscarPropriedadePorId(id: number): Promise<PropriedadeResumo | null> {
-    const result = await this.pool.query<PropriedadeResumo>(
+    const result = await this.pool.query<{ id: number | string; nome: string }>(
       'SELECT id, nome FROM propriedade WHERE id = $1 LIMIT 1',
       [id],
     )
-    return result.rows[0] ?? null
+    if (!result.rows[0]) return null
+    const propriedade = new Propriedade(result.rows[0])
+    return { id: propriedade.id!, nome: propriedade.nome }
   }
 }
