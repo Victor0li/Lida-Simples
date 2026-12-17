@@ -6,6 +6,7 @@
   <title id="titulo-documento">Cadastrar animal — Lida</title>
   <link rel="stylesheet" href="/styles/global.css">
   <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
   <script type="module" src="/js/cadastrar-animal.js"></script>
 </head>
 <body>
@@ -18,6 +19,11 @@
         <p>As informações essenciais do seu rebanho.</p>
       </section>
       <form class="painel-formulario" id="formulario-animal" novalidate>
+        <div class="caixa-aviso caixa-aviso--verde" id="aviso-sem-propriedade" hidden>
+          <strong>Cadastre uma propriedade primeiro</strong>
+          <span>Para cadastrar um animal, crie uma propriedade.</span>
+          <a class="botao-primario" href="/pages/propriedades.html">Cadastrar propriedade</a>
+        </div>
         <div class="campo"><label for="identificacao">Identificação do animal <span>*</span></label><input id="identificacao" name="identificacao" maxlength="100" placeholder="Ex.: Bovino 009" required></div>
         <div class="campo"><label for="propriedade">Propriedade <span>*</span></label><select id="propriedade" name="propriedadeId" required disabled><option value="">Carregando propriedades...</option></select></div>
         <div class="campo"><label for="sexo">Sexo <span>*</span></label><select id="sexo" name="sexo" required><option value="">Selecione o sexo</option><option value="MACHO">Macho</option><option value="FEMEA">Fêmea</option></select></div>

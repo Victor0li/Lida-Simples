@@ -81,6 +81,25 @@
 .acesso__icone--vacinacao { background: #edf6ef; }
 .acesso__icone--medicamento { background: #faf5e9; }
 .acesso__icone--alimentacao { background: #f8f3eb; }
+.acesso__icone--propriedade { background: #edf6ef; flex-shrink: 0; }
+
+.acesso--propriedades {
+  grid-column: 1 / -1;
+  min-height: 76px;
+  padding: 15px 17px;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+}
+
+.acesso__texto {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.acesso__texto small { padding-top: 2px; }
 
 .acesso strong {
   color: #1f2937;

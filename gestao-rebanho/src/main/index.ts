@@ -1,7 +1,6 @@
 import express, { type Express } from 'express'
-import { readFile } from 'node:fs/promises'
+import { build } from 'esbuild'
 import { existsSync } from 'node:fs'
-import { stripTypeScriptTypes } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createContainer, type ApplicationContainer } from './container.js'
@@ -46,8 +45,15 @@ export function createApplication({
     }
 
     try {
-      const source = await readFile(sourcePath, 'utf8')
-      const outputText = stripTypeScriptTypes(source, { mode: 'strip' })
+      const resultado = await build({
+        entryPoints: [sourcePath],
+        bundle: true,
+        write: false,
+        format: 'esm',
+        platform: 'browser',
+        target: ['es2020'],
+      })
+      const outputText = resultado.outputFiles[0]?.text ?? ''
       res.type('application/javascript; charset=utf-8').send(outputText)
     } catch (error) {
       next(error)

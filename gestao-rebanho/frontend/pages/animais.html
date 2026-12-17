@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rebanho — Lida</title>
   <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
   <link rel="stylesheet" href="/styles/pages/animais.css">
   <script type="module" src="/js/animais.js"></script>
 </head>
@@ -18,6 +19,12 @@
         <a class="botao-primario botao-adicionar" id="acao-cadastro" href="/pages/cadastrar-animal.html"><img src="/assets/icons/adicionar.svg" alt="" width="17" height="17"><span>Adicionar animal</span></a>
       </section>
 
+      <div class="caixa-aviso caixa-aviso--verde aviso-propriedade" id="aviso-sem-propriedade" hidden>
+        <strong>Cadastre uma propriedade primeiro</strong>
+        <span>Para adicionar animais ao rebanho, crie uma propriedade.</span>
+        <a class="link-acao" href="/pages/propriedades.html">Cadastrar propriedade</a>
+      </div>
+
       <section class="filtros-rebanho">
         <label class="busca" for="busca-animal"><img src="/assets/icons/buscar.svg" alt="" width="17" height="18"><input id="busca-animal" type="search" placeholder="Buscar por identificação..." autocomplete="off"></label>
       </section>
@@ -25,7 +32,7 @@
       <section id="painel-animais">
         <p class="resultado-contagem" id="resultado-contagem">Carregando animais...</p>
         <div class="grade-rebanho" id="lista-animais"></div>
-        <div class="estado-rebanho" id="estado-animais-vazio" hidden><strong>Nenhum animal cadastrado</strong><p>Adicione o primeiro animal para começar seu rebanho.</p><a class="botao-primario" href="/pages/cadastrar-animal.html">Cadastrar primeiro animal</a></div>
+        <div class="estado-rebanho" id="estado-animais-vazio" hidden><strong id="vazio-animais-titulo">Nenhum animal cadastrado</strong><p id="vazio-animais-texto">Adicione o primeiro animal para começar seu rebanho.</p><a class="botao-primario" id="vazio-animais-acao" href="/pages/cadastrar-animal.html">Cadastrar primeiro animal</a></div>
       </section>
 
       <p class="mensagem-pagina" id="mensagem-rebanho" role="status"></p>

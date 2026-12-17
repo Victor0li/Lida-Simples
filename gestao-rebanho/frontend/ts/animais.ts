@@ -1,11 +1,35 @@
 import { requisitar } from './api.js'
-import type { AnimalDTO } from './api.js'
+import type { AnimalDTO, PropriedadeDTO } from './api.js'
 import { filtrarAnimaisPorIdentificacao, textoContagem } from './rebanho-utils.js'
 
 const $ = <T extends HTMLElement = HTMLElement>(seletor: string): T => document.querySelector<T>(seletor)!
 const listaAnimais = $('#lista-animais')
 const busca = $<HTMLInputElement>('#busca-animal')
+const acaoCadastro = $<HTMLAnchorElement>('#acao-cadastro')
+const avisoSemPropriedade = $('#aviso-sem-propriedade')
+const vazioTitulo = $('#vazio-animais-titulo')
+const vazioTexto = $('#vazio-animais-texto')
+const vazioAcao = $<HTMLAnchorElement>('#vazio-animais-acao')
 let animais: AnimalDTO[] = []
+
+function atualizarOrientacaoPropriedade(semPropriedade: boolean): void {
+  avisoSemPropriedade.hidden = !semPropriedade
+  if (semPropriedade) {
+    acaoCadastro.href = '/pages/propriedades.html'
+    acaoCadastro.querySelector('span')!.textContent = 'Cadastrar propriedade'
+    vazioTitulo.textContent = 'Cadastre uma propriedade primeiro'
+    vazioTexto.textContent = 'Para adicionar animais ao rebanho, crie uma propriedade.'
+    vazioAcao.href = '/pages/propriedades.html'
+    vazioAcao.textContent = 'Cadastrar propriedade'
+    return
+  }
+  acaoCadastro.href = '/pages/cadastrar-animal.html'
+  acaoCadastro.querySelector('span')!.textContent = 'Adicionar animal'
+  vazioTitulo.textContent = 'Nenhum animal cadastrado'
+  vazioTexto.textContent = 'Adicione o primeiro animal para começar seu rebanho.'
+  vazioAcao.href = '/pages/cadastrar-animal.html'
+  vazioAcao.textContent = 'Cadastrar primeiro animal'
+}
 
 function nomeCapitalizado(valor: string | null | undefined): string {
   if (!valor) return 'Não informado'
@@ -32,7 +56,12 @@ function renderizarAnimais(): void {
 
 async function carregarRebanho(): Promise<void> {
   try {
-    animais = await requisitar<AnimalDTO[]>('/api/animais')
+    const [animaisCarregados, propriedades] = await Promise.all([
+      requisitar<AnimalDTO[]>('/api/animais'),
+      requisitar<PropriedadeDTO[]>('/api/propriedades'),
+    ])
+    animais = animaisCarregados
+    atualizarOrientacaoPropriedade(propriedades.length === 0)
     renderizarAnimais()
   } catch (erro) {
     $('#mensagem-rebanho').textContent = erro instanceof Error ? erro.message : String(erro)

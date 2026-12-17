@@ -17,10 +17,12 @@ const propriedade = document.querySelector<HTMLSelectElement>('#propriedade')!
 const campoStatus = document.querySelector<HTMLElement>('#campo-status')!
 const botaoSalvar = document.querySelector<HTMLButtonElement>('#botao-salvar')!
 const mensagem = document.querySelector<HTMLElement>('#mensagem-animal')!
+const avisoSemPropriedade = document.querySelector<HTMLElement>('#aviso-sem-propriedade')!
 const parametros = new URLSearchParams(location.search)
 const animalId = Number(parametros.get('id')) || null
 const propriedadeInicial = Number(parametros.get('propriedadeId')) || null
 const origem = parametros.get('origem')
+let semPropriedade = false
 
 function destinoVoltar(): string {
   if (origem === 'animal' && animalId) return `/pages/detalhes-animal.html?id=${animalId}`
@@ -64,9 +66,14 @@ async function iniciar(): Promise<void> {
       requisitar<PropriedadeDTO[]>('/api/propriedades'),
       animalId ? requisitar<AnimalDTO>(`/api/animais/${animalId}`) : Promise.resolve(null),
     ])
+    semPropriedade = propriedades.length === 0
+    avisoSemPropriedade.hidden = !semPropriedade
     propriedade.innerHTML = '<option value="">Selecione a propriedade</option>'
     for (const item of propriedades) propriedade.add(new Option(item.nome, String(item.id)))
-    propriedade.disabled = propriedades.length === 0
+    if (semPropriedade) {
+      propriedade.innerHTML = '<option value="">Nenhuma propriedade cadastrada</option>'
+    }
+    propriedade.disabled = semPropriedade
 
     if (animal) {
       document.querySelector<HTMLElement>('#titulo-formulario')!.textContent = 'Editar animal'
@@ -90,6 +97,11 @@ campos.raca.addEventListener('change', () => atualizarCampoOutraRaca(true))
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault()
   mensagem.textContent = ''
+  if (semPropriedade) {
+    mensagem.textContent = 'Cadastre uma propriedade antes de cadastrar um animal.'
+    avisoSemPropriedade.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    return
+  }
   if (!formulario.checkValidity()) {
     mensagem.textContent = 'Preencha todos os campos obrigatórios.'
     return

@@ -58,6 +58,15 @@
   font-size: 12.5px;
 }
 
+.caixa-aviso .botao-primario {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 8px 14px;
+}
+
+.caixa-aviso .link-acao { margin-top: 4px; }
+
 .botao-perigo {
   width: 100%;
   min-height: 49px;

@@ -1,5 +1,5 @@
 import { requisitar } from './api.js'
-import type { AlimentoDTO, AnimalDTO } from './api.js'
+import type { AlimentoDTO, AnimalDTO, PropriedadeDTO } from './api.js'
 
 interface FormularioConsumoElements extends HTMLFormControlsCollection {
   animalId: HTMLSelectElement
@@ -13,6 +13,8 @@ const formulario = document.querySelector<HTMLFormElement>('#formulario-consumo'
 const campos = formulario.elements as FormularioConsumoElements
 const botaoSalvar = document.querySelector<HTMLButtonElement>('#botao-salvar')!
 const mensagem = document.querySelector<HTMLElement>('#mensagem')!
+const avisoSemPropriedade = document.querySelector<HTMLElement>('#aviso-sem-propriedade')!
+let semPropriedade = false
 
 function dataLocalAtual(): string {
   const agora = new Date()
@@ -50,10 +52,13 @@ function renderizarEstoque(alimentos: AlimentoDTO[]): void {
 
 async function carregarDados(): Promise<void> {
   try {
-    const [animaisRetornados, alimentos] = await Promise.all([
+    const [animaisRetornados, alimentos, propriedades] = await Promise.all([
       requisitar<AnimalDTO[]>('/api/animais'),
       requisitar<AlimentoDTO[]>('/api/alimentos'),
+      requisitar<PropriedadeDTO[]>('/api/propriedades'),
     ])
+    semPropriedade = propriedades.length === 0
+    avisoSemPropriedade.hidden = !semPropriedade
     const animais = animaisRetornados.filter((a) => a.status === 'ATIVO')
     campos.animalId.innerHTML = '<option value="">Selecione o animal</option>'
     for (const animal of animais) {
@@ -70,6 +75,11 @@ formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault()
   mensagem.textContent = ''
   mensagem.classList.remove('sucesso')
+  if (semPropriedade) {
+    mensagem.textContent = 'Cadastre uma propriedade antes de registrar consumo.'
+    avisoSemPropriedade.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    return
+  }
   if (!formulario.checkValidity()) {
     mensagem.textContent = 'Preencha todos os campos obrigatórios.'
     return

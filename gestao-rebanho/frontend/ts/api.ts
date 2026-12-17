@@ -1,3 +1,5 @@
+import { processarRequisicaoLocal } from '../../src/infrastructure/indexeddb/OfflineLidaApi.js'
+
 export interface PropriedadeDTO {
   id: number
   nome: string
@@ -72,15 +74,15 @@ export interface RegistroAlimentarDTO {
 }
 
 export async function requisitar<T = unknown>(url: string, opcoes?: RequestInit): Promise<T> {
-  let resposta: Response
+  let resposta: { status: number; body?: unknown }
   try {
-    resposta = await fetch(url, opcoes)
+    resposta = await processarRequisicaoLocal(url, opcoes)
   } catch {
     throw new Error('Não foi possível conectar ao servidor. Tente novamente.')
   }
 
-  const dados = await resposta.json().catch(() => ({})) as { mensagem?: string }
-  if (!resposta.ok) {
+  const dados = (resposta.body ?? {}) as { mensagem?: string }
+  if (resposta.status < 200 || resposta.status >= 300) {
     throw new Error(dados.mensagem || 'Não foi possível concluir a operação.')
   }
   return dados as T

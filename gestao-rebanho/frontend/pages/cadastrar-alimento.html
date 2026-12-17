@@ -19,6 +19,11 @@
         <p>Mantenha a disponibilidade dos alimentos em dia.</p>
       </section>
       <form class="painel-formulario" id="formulario-alimento" novalidate>
+        <div class="caixa-aviso caixa-aviso--verde" id="aviso-sem-propriedade" hidden>
+          <strong>Cadastre uma propriedade primeiro</strong>
+          <span>Para cadastrar um alimento, crie uma propriedade.</span>
+          <a class="botao-primario" href="/pages/propriedades.html">Cadastrar propriedade</a>
+        </div>
         <div class="campo" id="campo-propriedade">
           <label for="propriedade">Propriedade <span>*</span></label>
           <select id="propriedade" name="propriedadeId" required disabled><option value="">Carregando propriedades...</option></select>

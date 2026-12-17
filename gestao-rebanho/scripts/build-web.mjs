@@ -1,8 +1,8 @@
 // Gera a versão estática do frontend em dist-web/ para o Capacitor.
-// O backend Express serve frontend/ts/*.ts convertendo os tipos em runtime;
-// aqui fazemos o mesmo em tempo de build, gerando dist-web/js/*.js.
-import { stripTypeScriptTypes } from 'node:module'
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+// Os scripts em frontend/ts/ importam também os módulos de src/ (casos de uso,
+// entidades e repositórios IndexedDB), então o build empacota tudo com esbuild.
+import { build } from 'esbuild'
+import { cp, mkdir, readdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -18,15 +18,26 @@ for (const pasta of ['pages', 'styles', 'assets']) {
   await cp(path.join(frontendDir, pasta), path.join(outputDir, pasta), { recursive: true })
 }
 
+const origemTs = path.join(frontendDir, 'ts')
 const scriptsDir = path.join(outputDir, 'js')
 await mkdir(scriptsDir, { recursive: true })
 
-const origemTs = path.join(frontendDir, 'ts')
-for (const arquivo of await readdir(origemTs)) {
-  if (!arquivo.endsWith('.ts')) continue
-  const codigo = await readFile(path.join(origemTs, arquivo), 'utf8')
-  const javascript = stripTypeScriptTypes(codigo, { mode: 'strip' })
-  await writeFile(path.join(scriptsDir, arquivo.replace(/\.ts$/, '.js')), javascript, 'utf8')
-}
+const entryPoints = (await readdir(origemTs))
+  .filter((arquivo) => arquivo.endsWith('.ts') && !arquivo.endsWith('.d.ts'))
+  .map((arquivo) => path.join(origemTs, arquivo))
+
+await build({
+  entryPoints,
+  outbase: origemTs,
+  outdir: scriptsDir,
+  bundle: true,
+  splitting: true,
+  format: 'esm',
+  platform: 'browser',
+  target: ['es2020'],
+  entryNames: '[name]',
+  chunkNames: 'chunks/[name]-[hash]',
+  logLevel: 'warning',
+})
 
 console.log(`Frontend estático gerado em ${path.relative(projectRoot, outputDir)}`)

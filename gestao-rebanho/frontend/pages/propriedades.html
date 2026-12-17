@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propriedades — Lida</title>
+  <link rel="stylesheet" href="/styles/global.css">
+  <link rel="stylesheet" href="/styles/pages/cadastrar-animal.css">
+  <link rel="stylesheet" href="/styles/pages/modulos.css">
+  <link rel="stylesheet" href="/styles/pages/propriedades.css">
+  <script type="module" src="/js/propriedades.js"></script>
+</head>
+<body>
+  <div class="aplicacao">
+    <header class="cabecalho"><div class="cabecalho__conteudo"><a class="marca" href="/" aria-label="Lida, ir para o início"><img src="/assets/icons/logo.svg" alt="" width="24" height="25"><span>lida<span class="marca__ponto">.</span></span></a></div></header>
+    <main class="conteudo conteudo-cadastro">
+      <section class="titulo-cadastro">
+        <a class="voltar" href="/"><img src="/assets/icons/voltar.svg" alt="" width="17" height="17">Voltar</a>
+        <h1>Propriedades</h1>
+        <p>Cadastre e gerencie as propriedades do seu rebanho.</p>
+      </section>
+
+      <form class="painel-formulario" id="formulario-propriedade" novalidate>
+        <div class="campo">
+          <label for="nome-propriedade">Nome da propriedade <span>*</span></label>
+          <input id="nome-propriedade" name="nome" maxlength="150" placeholder="Ex.: Fazenda Boa Vista" required autocomplete="off">
+        </div>
+        <button class="botao-primario" id="botao-salvar" type="submit">Salvar propriedade</button>
+        <button class="botao-secundario botao-cancelar" id="botao-cancelar" type="button" hidden>Cancelar edição</button>
+        <p class="mensagem-pagina mensagem-formulario" id="mensagem" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="secao-cabecalho">
+        <h2>Suas propriedades</h2>
+        <small class="contagem-propriedades" id="contagem-propriedades">0 propriedades</small>
+      </div>
+      <div class="lista-propriedades" id="lista-propriedades" hidden></div>
+      <div class="estado-propriedades" id="estado-propriedades-vazio" hidden>
+        <strong>Nenhuma propriedade cadastrada</strong>
+        <p>Cadastre sua primeira propriedade para organizar animais e alimentos.</p>
+      </div>
+    </main>
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="/"><img src="/assets/icons/inicio.svg" alt="" width="21" height="21"><span>Início</span></a>
+      <a href="/pages/animais.html"><img src="/assets/icons/rebanho.svg" alt="" width="21" height="21"><span>Rebanho</span></a>
+      <a href="/pages/manejos.html"><img src="/assets/icons/manejos.svg" alt="" width="21" height="21"><span>Manejos</span></a>
+      <a href="/pages/carencia.html"><img src="/assets/icons/prazos.svg" alt="" width="21" height="21"><span>Prazos</span></a>
+    </nav>
+  </div>
+</body>
+</html>

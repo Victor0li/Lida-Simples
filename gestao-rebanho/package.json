@@ -9,7 +9,8 @@
     "android:sync": "npm run build:web && cap sync android",
     "start": "tsx src/main/index.ts",
     "dev": "tsx watch src/main/index.ts",
-    "db:test": "tsx src/infrastructure/database/postgres/check-connection.ts"
+    "db:test": "tsx src/infrastructure/database/postgres/check-connection.ts",
+    "test": "node --import tsx --test \"test/*.test.ts\""
   },
   "keywords": [],
   "author": "",
@@ -27,6 +28,8 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
