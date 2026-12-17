@@ -32,7 +32,6 @@ gestao-rebanho/
 │   └── main/
 │       ├── container.ts             # Composição manual
 │       └── index.ts                 # Express e inicialização
-├── test/
 ├── tsconfig.json
 ├── .env.example
 └── package.json
@@ -79,7 +78,6 @@ Comandos:
 
 ```powershell
 npm run dev
-npm test
 npm run typecheck
 npm run db:test
 ```
@@ -89,9 +87,3 @@ O servidor publica diretamente a pasta `frontend` em `http://localhost:3000` e e
 ## Banco de dados
 
 O servidor não cria dados iniciais nem executa migrações. O banco deve conter ao menos uma propriedade real para cadastros associados.
-
-## Testes
-
-Execute `npm test`. A suíte cobre entidades, casos de uso, contratos HTTP, SQL parametrizado, cadastro/listagem/edição de animais, pesagens e entrega dos arquivos estáticos.
-
-Os scripts SQL em `test/` são auxiliares para testes manuais isolados e não são executados por `npm test`.

@@ -3,11 +3,7 @@ import type { ListarControleCarencia } from '../../../application/use-cases/care
 import { respondError } from '../respondError.js'
 
 export class CarenciaController {
-  private readonly listarCarencias: ListarControleCarencia
-
-  constructor(listarCarencias: ListarControleCarencia) {
-    this.listarCarencias = listarCarencias
-  }
+  constructor(private readonly listarCarencias: ListarControleCarencia) {}
 
   async listar(_requisicao: Request, resposta: Response): Promise<void> {
     try {

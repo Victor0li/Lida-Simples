@@ -1,15 +1,8 @@
 import { ErroDeValidacao, type PesagemComVariacao } from '../../../domain/entities/Pesagem.js'
-import {
-  validatePesagemRepositoryContract,
-  type PesagemRepository,
-} from '../../../domain/repositories/PesagemRepositoryContract.js'
+import type { PesagemRepository } from '../../../domain/repositories/PesagemRepositoryContract.js'
 
 export class ListarPesagem {
-  private readonly pesagemRepository: Pick<PesagemRepository, 'listarPorAnimal'>
-
-  constructor(pesagemRepository: Partial<PesagemRepository>) {
-    this.pesagemRepository = validatePesagemRepositoryContract(pesagemRepository, ['listarPorAnimal'])
-  }
+  constructor(private readonly pesagemRepository: PesagemRepository) {}
 
   async executar(animalId: number | string): Promise<PesagemComVariacao[]> {
     const id = Number(animalId)

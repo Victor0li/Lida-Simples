@@ -24,11 +24,7 @@ function paraDataIso(data: string | Date): string {
 }
 
 export class PostgresControleCarenciaRepository implements ControleCarenciaRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async criar(carencia: Omit<ControleCarenciaProps, 'id'>): Promise<ControleCarenciaProps> {
     const result = await this.pool.query<CarenciaRow>(

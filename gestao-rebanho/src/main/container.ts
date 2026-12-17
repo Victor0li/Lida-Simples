@@ -5,7 +5,11 @@ import { ListarAnimal } from '../application/use-cases/animal/ListarAnimal.js'
 import { BuscarAnimal } from '../application/use-cases/animal/BuscarAnimal.js'
 import { AtualizarAnimal } from '../application/use-cases/animal/AtualizarAnimal.js'
 import { ListarHistoricoAnimal } from '../application/use-cases/animal/ListarHistoricoAnimal.js'
+import { CriarPropriedade } from '../application/use-cases/propriedade/CriarPropriedade.js'
 import { ListarPropriedade } from '../application/use-cases/propriedade/ListarPropriedade.js'
+import { BuscarPropriedade } from '../application/use-cases/propriedade/BuscarPropriedade.js'
+import { AtualizarPropriedade } from '../application/use-cases/propriedade/AtualizarPropriedade.js'
+import { ExcluirPropriedade } from '../application/use-cases/propriedade/ExcluirPropriedade.js'
 import { RegistrarManejo } from '../application/use-cases/manejo/RegistrarManejo.js'
 import { ListarProdutoSanitario } from '../application/use-cases/produto-sanitario/ListarProdutoSanitario.js'
 import { CriarProdutoSanitario } from '../application/use-cases/produto-sanitario/CriarProdutoSanitario.js'
@@ -21,7 +25,8 @@ import { PesagemController } from '../infrastructure/http/controllers/PesagemCon
 import { ManejoController } from '../infrastructure/http/controllers/ManejoController.js'
 import { ProdutoSanitarioController } from '../infrastructure/http/controllers/ProdutoSanitarioController.js'
 import { CarenciaController } from '../infrastructure/http/controllers/CarenciaController.js'
-import { AlimentacaoController } from '../infrastructure/http/controllers/AlimentacaoController.js'
+import { AlimentoController } from '../infrastructure/http/controllers/AlimentoController.js'
+import { RegistroAlimentarController } from '../infrastructure/http/controllers/RegistroAlimentarController.js'
 import { pool } from '../infrastructure/database/postgres/connection.js'
 import { PostgresAnimalRepository } from '../infrastructure/database/postgres/repositories/PostgresAnimalRepository.js'
 import { PostgresPropriedadeRepository } from '../infrastructure/database/postgres/repositories/PostgresPropriedadeRepository.js'
@@ -39,7 +44,8 @@ export interface ApplicationContainer {
   manejoController: ManejoController
   produtoSanitarioController: ProdutoSanitarioController
   carenciaController: CarenciaController
-  alimentacaoController: AlimentacaoController
+  alimentoController: AlimentoController
+  registroAlimentarController: RegistroAlimentarController
 }
 
 export function createContainer(): ApplicationContainer {
@@ -58,7 +64,13 @@ export function createContainer(): ApplicationContainer {
   )
 
   const propriedadeRepository = new PostgresPropriedadeRepository(pool)
-  const propriedadeController = new PropriedadeController(new ListarPropriedade(propriedadeRepository))
+  const propriedadeController = new PropriedadeController(
+    new CriarPropriedade(propriedadeRepository),
+    new ListarPropriedade(propriedadeRepository),
+    new BuscarPropriedade(propriedadeRepository),
+    new AtualizarPropriedade(propriedadeRepository),
+    new ExcluirPropriedade(propriedadeRepository),
+  )
 
   const manejoRepository = new PostgresManejoRepository(pool)
   const produtoRepository = new PostgresProdutoSanitarioRepository(pool)
@@ -74,12 +86,14 @@ export function createContainer(): ApplicationContainer {
   const carenciaController = new CarenciaController(new ListarControleCarencia(carenciaRepository))
 
   const alimentoRepository = new PostgresAlimentoRepository(pool)
-  const registroAlimentarRepository = new PostgresRegistroAlimentarRepository(pool)
-  const alimentacaoController = new AlimentacaoController(
+  const alimentoController = new AlimentoController(
     new ListarAlimento(alimentoRepository),
     new BuscarAlimento(alimentoRepository),
     new CriarAlimento(alimentoRepository),
     new AtualizarAlimento(alimentoRepository),
+  )
+  const registroAlimentarRepository = new PostgresRegistroAlimentarRepository(pool)
+  const registroAlimentarController = new RegistroAlimentarController(
     new RegistrarConsumo(registroAlimentarRepository),
   )
 
@@ -90,6 +104,7 @@ export function createContainer(): ApplicationContainer {
     manejoController,
     produtoSanitarioController,
     carenciaController,
-    alimentacaoController,
+    alimentoController,
+    registroAlimentarController,
   }
 }

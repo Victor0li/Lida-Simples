@@ -1,15 +1,8 @@
 import { ErroDeValidacaoAnimal, type AnimalDetalhado } from '../../../domain/entities/Animal.js'
-import {
-  validateAnimalRepositoryContract,
-  type AnimalRepository,
-} from '../../../domain/repositories/AnimalRepositoryContract.js'
+import type { AnimalRepository } from '../../../domain/repositories/AnimalRepositoryContract.js'
 
 export class BuscarAnimal {
-  private readonly repository: Pick<AnimalRepository, 'buscarPorId'>
-
-  constructor(repository: Partial<AnimalRepository>) {
-    this.repository = validateAnimalRepositoryContract(repository, ['buscarPorId'])
-  }
+  constructor(private readonly repository: AnimalRepository) {}
 
   async executar(valor: number | string): Promise<AnimalDetalhado> {
     const id = Number(valor)

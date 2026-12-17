@@ -4,22 +4,10 @@ import type { ListarPesagem } from '../../../application/use-cases/pesagem/Lista
 import { respondError } from '../respondError.js'
 
 export class PesagemController {
-  private readonly criarPesagem: CriarPesagem
-  private readonly listarPesagem: ListarPesagem
-
-  constructor(criarPesagem: CriarPesagem, listarPesagem: ListarPesagem) {
-    this.criarPesagem = criarPesagem
-    this.listarPesagem = listarPesagem
-  }
-
-  async listarAnimaisAtivos(_requisicao: Request, resposta: Response): Promise<void> {
-    try {
-      const animais = await this.criarPesagem.listarAnimaisAtivos()
-      resposta.json(animais)
-    } catch (erro) {
-      respondError(resposta, erro)
-    }
-  }
+  constructor(
+    private readonly criarPesagem: CriarPesagem,
+    private readonly listarPesagem: ListarPesagem,
+  ) {}
 
   async registrar(requisicao: Request, resposta: Response): Promise<void> {
     try {

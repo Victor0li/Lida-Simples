@@ -5,26 +5,10 @@ import {
   type AnimalDetalhado,
   type AnimalProps,
 } from '../../../domain/entities/Animal.js'
-import {
-  validateAnimalRepositoryContract,
-  type AnimalRepository,
-} from '../../../domain/repositories/AnimalRepositoryContract.js'
-
-type CriarAnimalRepository = Pick<
-  AnimalRepository,
-  'criar' | 'buscarPorIdentificacaoNaPropriedade' | 'buscarPropriedadePorId'
->
+import type { AnimalRepository } from '../../../domain/repositories/AnimalRepositoryContract.js'
 
 export class CriarAnimal {
-  private readonly animalRepository: CriarAnimalRepository
-
-  constructor(animalRepository: Partial<AnimalRepository>) {
-    this.animalRepository = validateAnimalRepositoryContract(animalRepository, [
-      'criar',
-      'buscarPorIdentificacaoNaPropriedade',
-      'buscarPropriedadePorId',
-    ])
-  }
+  constructor(private readonly animalRepository: AnimalRepository) {}
 
   async executar(dados: Omit<AnimalProps, 'id' | 'status'>): Promise<AnimalDetalhado> {
     const animal = new Animal({ ...dados, status: 'ATIVO' })

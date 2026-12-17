@@ -1,15 +1,8 @@
 import { ErroDeValidacaoAlimento, type Alimento } from '../../../domain/entities/Alimento.js'
-import {
-  validateAlimentoRepositoryContract,
-  type AlimentoRepository,
-} from '../../../domain/repositories/AlimentoRepositoryContract.js'
+import type { AlimentoRepository } from '../../../domain/repositories/AlimentoRepositoryContract.js'
 
 export class BuscarAlimento {
-  private readonly repository: Pick<AlimentoRepository, 'buscarPorId'>
-
-  constructor(repository: Partial<AlimentoRepository>) {
-    this.repository = validateAlimentoRepositoryContract(repository, ['buscarPorId'])
-  }
+  constructor(private readonly repository: AlimentoRepository) {}
 
   async executar(valor: number | string): Promise<Alimento> {
     const id = Number(valor)

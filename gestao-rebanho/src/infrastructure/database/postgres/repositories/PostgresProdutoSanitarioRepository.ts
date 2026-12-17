@@ -19,11 +19,7 @@ function paraProduto(linha: ProdutoSanitarioRow): ProdutoSanitario {
 }
 
 export class PostgresProdutoSanitarioRepository implements ProdutoSanitarioRepository {
-  private readonly pool: QueryExecutor
-
-  constructor(pool: QueryExecutor) {
-    this.pool = pool
-  }
+  constructor(private readonly pool: QueryExecutor) {}
 
   async listar(): Promise<ProdutoSanitario[]> {
     const result = await this.pool.query<ProdutoSanitarioRow>(

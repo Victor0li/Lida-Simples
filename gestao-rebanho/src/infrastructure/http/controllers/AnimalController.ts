@@ -7,25 +7,13 @@ import type { ListarHistoricoAnimal } from '../../../application/use-cases/anima
 import { respondError } from '../respondError.js'
 
 export class AnimalController {
-  private readonly criarAnimal: CriarAnimal
-  private readonly listarAnimal: ListarAnimal
-  private readonly buscarAnimal?: BuscarAnimal
-  private readonly atualizarAnimal?: AtualizarAnimal
-  private readonly listarHistorico?: ListarHistoricoAnimal
-
   constructor(
-    criarAnimal: CriarAnimal,
-    listarAnimal: ListarAnimal,
-    buscarAnimal?: BuscarAnimal,
-    atualizarAnimal?: AtualizarAnimal,
-    listarHistorico?: ListarHistoricoAnimal,
-  ) {
-    this.criarAnimal = criarAnimal
-    this.listarAnimal = listarAnimal
-    this.buscarAnimal = buscarAnimal
-    this.atualizarAnimal = atualizarAnimal
-    this.listarHistorico = listarHistorico
-  }
+    private readonly criarAnimal: CriarAnimal,
+    private readonly listarAnimal: ListarAnimal,
+    private readonly buscarAnimal: BuscarAnimal,
+    private readonly atualizarAnimal: AtualizarAnimal,
+    private readonly listarHistorico: ListarHistoricoAnimal,
+  ) {}
 
   async listar(_requisicao: Request, resposta: Response): Promise<void> {
     try {
@@ -45,7 +33,6 @@ export class AnimalController {
 
   async buscar(requisicao: Request, resposta: Response): Promise<void> {
     try {
-      if (!this.buscarAnimal) throw new Error('Caso de uso BuscarAnimal não configurado.')
       resposta.json(await this.buscarAnimal.executar(String(requisicao.params.id)))
     } catch (erro) {
       respondError(resposta, erro)
@@ -54,7 +41,6 @@ export class AnimalController {
 
   async atualizar(requisicao: Request, resposta: Response): Promise<void> {
     try {
-      if (!this.atualizarAnimal) throw new Error('Caso de uso AtualizarAnimal não configurado.')
       resposta.json(await this.atualizarAnimal.executar(String(requisicao.params.id), requisicao.body))
     } catch (erro) {
       respondError(resposta, erro)
@@ -63,7 +49,6 @@ export class AnimalController {
 
   async historico(requisicao: Request, resposta: Response): Promise<void> {
     try {
-      if (!this.listarHistorico) throw new Error('Caso de uso ListarHistoricoAnimal não configurado.')
       resposta.json(await this.listarHistorico.executar(String(requisicao.params.id)))
     } catch (erro) {
       respondError(resposta, erro)
